@@ -1,4 +1,6 @@
-﻿namespace NeighborhoodWatch;
+﻿using System;
+
+namespace NeighborhoodWatch;
 
 class Program
 {
@@ -8,7 +10,7 @@ class Program
         string input = Console.ReadLine() ?? "";
 
         // första siffran i strängen avgör hur lång nummerserien ska vara
-        int length = int.Parse(input.Split(' ')[0]);
+        long length = int.Parse(input.Split(' ')[0]);
 
         // andra siffran i strängen avgör antalet dedikerade safehouse
         int NumberOfsafeHouses = int.Parse(input.Split(' ')[1]);
@@ -24,8 +26,8 @@ class Program
         }
 
         int currentSafeHouseIndex = 0;
-        int lastSafeHouse = 0;
-        int totalSafetyRating = 0;
+        long lastSafeHouse = 0;
+        long totalSafetyRoutes = 0;
         // från adress N till adress NumberOfsafeHouses räkna kombinationer där ett safehouse förekommer
         for (int i = 1; i <= length; i++)
         {
@@ -42,15 +44,15 @@ class Program
             // Varje rutt som slutar vid hus 'i' och startar vid 
             // eller innan 'lastSafeHouse' är säker.
             // Det antalet är exakt samma som numret på lastSafeHouse!
-            totalSafetyRating += lastSafeHouse;
+            totalSafetyRoutes += lastSafeHouse;
         }
 
-        Console.WriteLine("Safe routes: " + totalSafetyRating);
+        // Console.WriteLine("Safe routes: " + totalSafetyRating);
+        Console.WriteLine(totalSafetyRoutes);
 
-        
-        Console.WriteLine("Safehouses: " + string.Join(", ", safeHouses));
-        Console.WriteLine("Neighborhood: " + string.Join(", ", Enumerable.Range(1, length)));
-        Console.ReadLine();
+        //Console.WriteLine("Safehouses: " + string.Join(", ", safeHouses));
+        //Console.WriteLine("Neighborhood: " + string.Join(", ", Enumerable.Range(1, length)));
+        //Console.ReadLine();
 
     }
 }
